@@ -1,0 +1,3068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mr999-GD - Professional Graphic Designer from Pakistan. Expert in Presentation Design, Logo Design, Poster Design, and more.">
+<meta name="keywords" content="graphic designer, presentation designer, logo designer, Pakistan, Mr999-GD">
+<title>Mr999-GD | Professional Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0F1F;
+    --primary: #6C2BD9;
+    --secondary: #00C2FF;
+    --accent: #FF4FD8;
+    --white: #ffffff;
+    --gray: #a0aec0;
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(108,43,217,0.3);
+    --glow-purple: 0 0 20px rgba(108,43,217,0.5);
+    --glow-blue: 0 0 20px rgba(0,194,255,0.5);
+    --glow-pink: 0 0 20px rgba(255,79,216,0.5);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--white);
+    overflow-x:hidden;
+    cursor:none;
+  }
+
+  /* CUSTOM CURSOR */
+  #cursor{
+    width:12px;height:12px;
+    background:var(--secondary);
+    border-radius:50%;
+    position:fixed;top:0;left:0;
+    pointer-events:none;z-index:99999;
+    transition:transform 0.1s;
+    box-shadow:0 0 10px var(--secondary),0 0 20px var(--secondary);
+  }
+  #cursor-trail{
+    width:30px;height:30px;
+    border:2px solid var(--primary);
+    border-radius:50%;
+    position:fixed;top:0;left:0;
+    pointer-events:none;z-index:99998;
+    transition:all 0.15s ease;
+    opacity:0.6;
+  }
+
+  /* PARTICLES */
+  #particles-canvas{
+    position:fixed;top:0;left:0;
+    width:100%;height:100%;
+    pointer-events:none;z-index:0;
+  }
+
+  /* LOADING SCREEN */
+  #loader{
+    position:fixed;top:0;left:0;
+    width:100%;height:100%;
+    background:#050810;
+    z-index:100000;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    transition:opacity 0.8s ease,visibility 0.8s ease;
+  }
+  #loader.hide{opacity:0;visibility:hidden;}
+  .loader-logo{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(2rem,6vw,4rem);
+    font-weight:900;
+    background:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    text-align:center;
+    animation:logoPulse 2s ease-in-out infinite;
+    letter-spacing:4px;
+    margin-bottom:8px;
+  }
+  .loader-sub{
+    font-family:'Rajdhani',sans-serif;
+    color:var(--gray);
+    font-size:1rem;
+    letter-spacing:6px;
+    text-transform:uppercase;
+    margin-bottom:50px;
+  }
+  @keyframes logoPulse{
+    0%,100%{filter:drop-shadow(0 0 10px var(--primary));}
+    50%{filter:drop-shadow(0 0 30px var(--secondary));}
+  }
+  .loader-ring{
+    position:relative;width:120px;height:120px;margin-bottom:30px;
+  }
+  .loader-ring svg{
+    position:absolute;top:0;left:0;
+    animation:rotateSvg 2s linear infinite;
+  }
+  @keyframes rotateSvg{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  .loader-ring svg circle{
+    fill:none;stroke-width:3;stroke-linecap:round;
+    stroke-dasharray:280;stroke-dashoffset:60;
+  }
+  .loader-ring .c1{stroke:var(--primary);}
+  .loader-ring .c2{stroke:var(--secondary);animation:rotateSvg 1.5s linear infinite reverse;}
+  .loader-ring .c3{stroke:var(--accent);animation:rotateSvg 3s linear infinite;}
+  .loader-percent{
+    position:absolute;top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-family:'Orbitron',monospace;
+    font-size:1.4rem;font-weight:700;
+    background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .loader-bar-wrap{
+    width:300px;height:4px;
+    background:rgba(255,255,255,0.1);
+    border-radius:10px;overflow:hidden;
+    position:relative;
+  }
+  .loader-bar{
+    height:100%;width:0%;
+    background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));
+    border-radius:10px;
+    transition:width 0.05s linear;
+    box-shadow:0 0 10px var(--secondary),0 0 20px var(--primary);
+  }
+  .loader-text{
+    font-family:'Rajdhani',sans-serif;
+    color:var(--gray);font-size:0.85rem;
+    letter-spacing:3px;margin-top:15px;
+    text-transform:uppercase;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar{width:5px;}
+  ::-webkit-scrollbar-track{background:#0A0F1F;}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--secondary));border-radius:5px;}
+
+  /* NAVBAR */
+  nav{
+    position:fixed;top:0;left:0;width:100%;
+    z-index:9999;padding:15px 0;
+    transition:all 0.3s ease;
+  }
+  nav.scrolled{
+    background:rgba(10,15,31,0.85);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    padding:10px 0;
+  }
+  .nav-inner{
+    max-width:1300px;margin:0 auto;
+    padding:0 30px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-logo{
+    font-family:'Orbitron',monospace;
+    font-size:1.4rem;font-weight:900;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    text-decoration:none;
+    letter-spacing:2px;
+  }
+  .nav-links{
+    display:flex;gap:5px;list-style:none;
+  }
+  .nav-links a{
+    color:var(--gray);text-decoration:none;
+    font-family:'Rajdhani',sans-serif;
+    font-size:0.95rem;font-weight:500;
+    padding:8px 14px;border-radius:8px;
+    transition:all 0.3s ease;letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .nav-links a:hover,.nav-links a.active{
+    color:var(--white);
+    background:rgba(108,43,217,0.2);
+    text-shadow:0 0 10px var(--secondary);
+  }
+  .nav-cta{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff !important;
+    border-radius:25px !important;
+    padding:8px 20px !important;
+    font-weight:600 !important;
+    box-shadow:var(--glow-purple);
+  }
+  .hamburger{
+    display:none;flex-direction:column;gap:5px;
+    cursor:pointer;background:none;border:none;padding:5px;
+  }
+  .hamburger span{
+    width:25px;height:2px;
+    background:var(--secondary);
+    border-radius:2px;transition:all 0.3s ease;
+  }
+  .mobile-menu{
+    display:none;
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background:rgba(10,15,31,0.97);backdrop-filter:blur(20px);
+    z-index:9998;flex-direction:column;
+    align-items:center;justify-content:center;gap:20px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    font-family:'Orbitron',monospace;
+    font-size:1.5rem;color:var(--white);
+    text-decoration:none;letter-spacing:3px;
+    transition:all 0.3s ease;
+  }
+  .mobile-menu a:hover{color:var(--secondary);text-shadow:0 0 20px var(--secondary);}
+  .close-menu{
+    position:absolute;top:20px;right:30px;
+    font-size:2rem;color:var(--accent);
+    cursor:pointer;background:none;border:none;
+  }
+
+  /* COMMON */
+  .section{padding:100px 0;position:relative;}
+  .container{max-width:1300px;margin:0 auto;padding:0 30px;}
+  .section-title{
+    text-align:center;margin-bottom:60px;
+  }
+  .section-title h2{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(1.8rem,4vw,2.8rem);
+    font-weight:900;
+    background:linear-gradient(135deg,var(--white),var(--secondary));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    margin-bottom:15px;
+    letter-spacing:2px;
+  }
+  .section-title p{
+    color:var(--gray);font-size:1.05rem;
+    max-width:600px;margin:0 auto;
+  }
+  .title-line{
+    width:80px;height:3px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    margin:15px auto;border-radius:2px;
+    box-shadow:0 0 10px var(--secondary);
+  }
+  .badge{
+    display:inline-block;
+    background:rgba(108,43,217,0.2);
+    border:1px solid var(--primary);
+    color:var(--secondary);
+    padding:5px 15px;border-radius:20px;
+    font-size:0.8rem;letter-spacing:3px;
+    text-transform:uppercase;margin-bottom:15px;
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+  }
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 28px;border-radius:30px;
+    font-family:'Rajdhani',sans-serif;
+    font-size:1rem;font-weight:600;
+    letter-spacing:1px;
+    text-decoration:none;
+    cursor:pointer;border:none;
+    transition:all 0.3s ease;
+    position:relative;overflow:hidden;
+  }
+  .btn::after{
+    content:'';position:absolute;
+    top:50%;left:50%;
+    width:0;height:0;
+    background:rgba(255,255,255,0.15);
+    border-radius:50%;transform:translate(-50%,-50%);
+    transition:width 0.4s ease,height 0.4s ease;
+  }
+  .btn:hover::after{width:300px;height:300px;}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;box-shadow:var(--glow-purple);
+  }
+  .btn-primary:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px rgba(108,43,217,0.5);
+  }
+  .btn-outline{
+    background:transparent;
+    border:2px solid var(--secondary);
+    color:var(--secondary);
+  }
+  .btn-outline:hover{
+    background:var(--secondary);color:#000;
+    transform:translateY(-3px);
+    box-shadow:var(--glow-blue);
+  }
+  .btn-accent{
+    background:linear-gradient(135deg,var(--accent),var(--primary));
+    color:#fff;box-shadow:var(--glow-pink);
+  }
+  .btn-accent:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px rgba(255,79,216,0.5);
+  }
+
+  /* GLASS CARD */
+  .glass-card{
+    background:var(--card-bg);
+    backdrop-filter:blur(20px);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px;
+    transition:all 0.3s ease;
+    position:relative;overflow:hidden;
+  }
+  .glass-card::before{
+    content:'';position:absolute;
+    top:-1px;left:20%;right:20%;height:1px;
+    background:linear-gradient(90deg,transparent,var(--secondary),transparent);
+    opacity:0;transition:opacity 0.3s ease;
+  }
+  .glass-card:hover::before{opacity:1;}
+  .glass-card:hover{
+    border-color:rgba(0,194,255,0.4);
+    box-shadow:0 20px 60px rgba(108,43,217,0.2),0 0 30px rgba(0,194,255,0.1);
+    transform:translateY(-5px);
+  }
+
+  /* ANIMATED BG */
+  .animated-bg{
+    position:absolute;top:0;left:0;
+    width:100%;height:100%;
+    overflow:hidden;pointer-events:none;
+  }
+  .bg-blob{
+    position:absolute;border-radius:50%;
+    filter:blur(80px);opacity:0.08;
+    animation:blobFloat 8s ease-in-out infinite;
+  }
+  .blob1{width:400px;height:400px;background:var(--primary);top:-100px;left:-100px;}
+  .blob2{width:300px;height:300px;background:var(--secondary);top:50%;right:-50px;animation-delay:-3s;}
+  .blob3{width:350px;height:350px;background:var(--accent);bottom:-100px;left:40%;animation-delay:-6s;}
+  @keyframes blobFloat{
+    0%,100%{transform:translate(0,0) scale(1);}
+    33%{transform:translate(30px,-20px) scale(1.05);}
+    66%{transform:translate(-20px,30px) scale(0.95);}
+  }
+
+  /* HERO */
+  #home{
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding-top:80px;position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:60px;align-items:center;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(0,194,255,0.1);
+    border:1px solid rgba(0,194,255,0.3);
+    padding:8px 18px;border-radius:30px;
+    font-size:0.85rem;color:var(--secondary);
+    margin-bottom:20px;font-family:'Rajdhani',sans-serif;
+    letter-spacing:2px;text-transform:uppercase;
+  }
+  .hero-badge::before{
+    content:'';width:8px;height:8px;
+    background:var(--secondary);border-radius:50%;
+    animation:blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+  .hero-title{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(1.5rem,3.5vw,2.5rem);
+    font-weight:700;color:var(--gray);
+    margin-bottom:5px;letter-spacing:1px;
+  }
+  .hero-name{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(2.5rem,6vw,4.5rem);
+    font-weight:900;
+    background:linear-gradient(135deg,var(--white) 0%,var(--secondary) 50%,var(--accent) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    line-height:1.1;margin-bottom:15px;
+    letter-spacing:2px;
+  }
+  .hero-typing-wrap{
+    font-family:'Rajdhani',sans-serif;
+    font-size:clamp(1.2rem,2.5vw,1.8rem);
+    font-weight:600;color:var(--secondary);
+    margin-bottom:20px;height:40px;
+  }
+  #typing-text{
+    border-right:2px solid var(--accent);
+    padding-right:3px;
+    animation:blink-cursor 0.7s step-end infinite;
+  }
+  @keyframes blink-cursor{50%{border-color:transparent;}}
+  .hero-desc{
+    color:var(--gray);font-size:1rem;
+    line-height:1.8;margin-bottom:35px;
+    max-width:500px;
+  }
+  .hero-buttons{display:flex;gap:15px;flex-wrap:wrap;}
+  .hero-stats{
+    display:flex;gap:30px;margin-top:40px;flex-wrap:wrap;
+  }
+  .stat-item{text-align:center;}
+  .stat-num{
+    font-family:'Orbitron',monospace;
+    font-size:2rem;font-weight:900;
+    background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .stat-label{
+    color:var(--gray);font-size:0.8rem;
+    letter-spacing:1px;text-transform:uppercase;
+    font-family:'Rajdhani',sans-serif;
+  }
+
+  /* HERO ILLUSTRATION */
+  .hero-visual{
+    position:relative;display:flex;
+    align-items:center;justify-content:center;
+  }
+  .hero-illustration{
+    width:100%;max-width:550px;
+    position:relative;
+  }
+  .workspace-card{
+    background:rgba(108,43,217,0.08);
+    border:1px solid rgba(108,43,217,0.3);
+    border-radius:20px;padding:25px;
+    backdrop-filter:blur(20px);
+    position:relative;overflow:hidden;
+    animation:floatCard 5s ease-in-out infinite;
+  }
+  @keyframes floatCard{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+  }
+  .workspace-card::before{
+    content:'';position:absolute;
+    top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--secondary),transparent);
+  }
+  .screen-top{
+    display:flex;align-items:center;gap:8px;margin-bottom:20px;
+  }
+  .screen-dot{width:12px;height:12px;border-radius:50%;}
+  .sd1{background:#ff5f57;}
+  .sd2{background:#ffbd2e;}
+  .sd3{background:#28c840;}
+  .screen-title{
+    margin-left:10px;font-size:0.8rem;
+    color:var(--gray);font-family:'Rajdhani',sans-serif;
+    letter-spacing:2px;
+  }
+  .design-workspace{
+    background:#0d1020;border-radius:10px;
+    padding:20px;position:relative;overflow:hidden;
+  }
+  .ps-toolbar{
+    display:flex;gap:6px;margin-bottom:15px;flex-wrap:wrap;
+  }
+  .tool-btn{
+    width:28px;height:28px;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.7rem;border:1px solid rgba(255,255,255,0.1);
+    transition:all 0.3s ease;
+  }
+  .tool-btn:hover,.tool-btn.active{
+    background:rgba(108,43,217,0.4);
+    border-color:var(--primary);
+  }
+  .canvas-area{
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.05);
+    border-radius:8px;padding:15px;
+    min-height:180px;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .slide-preview{
+    width:100%;background:linear-gradient(135deg,#1a0533,#050810);
+    border-radius:6px;padding:20px;
+    border:1px solid rgba(108,43,217,0.2);
+    position:relative;overflow:hidden;
+  }
+  .slide-header{
+    height:8px;background:linear-gradient(90deg,var(--primary),var(--secondary));
+    border-radius:4px;margin-bottom:10px;
+    width:60%;
+  }
+  .slide-line{
+    height:4px;background:rgba(255,255,255,0.08);
+    border-radius:2px;margin-bottom:6px;
+  }
+  .slide-line:nth-child(odd){width:80%;}
+  .slide-line:nth-child(even){width:60%;}
+  .slide-accent{
+    width:40px;height:40px;
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    border-radius:8px;float:right;
+    animation:spinSlow 5s linear infinite;
+    opacity:0.7;
+  }
+  @keyframes spinSlow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  .floating-icons{
+    position:absolute;top:0;left:0;
+    width:100%;height:100%;pointer-events:none;
+  }
+  .fi{
+    position:absolute;
+    background:rgba(108,43,217,0.15);
+    border:1px solid rgba(108,43,217,0.3);
+    border-radius:12px;padding:8px 12px;
+    font-size:0.75rem;font-weight:600;
+    color:var(--secondary);
+    font-family:'Rajdhani',sans-serif;
+    letter-spacing:1px;
+    backdrop-filter:blur(10px);
+    white-space:nowrap;
+  }
+  .fi1{top:-30px;right:20%;animation:floatFi 4s ease-in-out infinite;}
+  .fi2{bottom:-20px;left:10%;animation:floatFi 5s ease-in-out infinite 1s;}
+  .fi3{top:30%;right:-20px;animation:floatFi 6s ease-in-out infinite 2s;}
+  @keyframes floatFi{
+    0%,100%{transform:translateY(0) rotate(-2deg);}
+    50%{transform:translateY(-10px) rotate(2deg);}
+  }
+  .glow-orb{
+    position:absolute;border-radius:50%;
+    pointer-events:none;filter:blur(60px);
+    opacity:0.15;
+  }
+  .orb1{width:200px;height:200px;background:var(--primary);top:50%;left:50%;transform:translate(-50%,-50%);}
+  .orb2{width:150px;height:150px;background:var(--secondary);top:10%;right:10%;}
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1.5fr;
+    gap:60px;align-items:center;
+  }
+  .about-visual{position:relative;}
+  .about-img-wrap{
+    width:100%;max-width:350px;margin:0 auto;
+    position:relative;
+  }
+  .about-card-main{
+    background:linear-gradient(135deg,rgba(108,43,217,0.15),rgba(0,194,255,0.05));
+    border:1px solid rgba(108,43,217,0.3);
+    border-radius:20px;padding:40px 30px;
+    text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .about-avatar{
+    width:130px;height:130px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    border-radius:50%;margin:0 auto 20px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Orbitron',monospace;
+    font-size:2.5rem;font-weight:900;color:#fff;
+    box-shadow:0 0 30px rgba(108,43,217,0.5);
+    position:relative;
+  }
+  .about-avatar::after{
+    content:'';position:absolute;
+    inset:-4px;border-radius:50%;
+    border:2px solid transparent;
+    background:linear-gradient(135deg,var(--primary),var(--secondary)) border-box;
+    -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:destination-out;
+    mask-composite:exclude;
+    animation:rotateSvg 3s linear infinite;
+  }
+  .about-name-card{
+    font-family:'Orbitron',monospace;
+    font-size:1.3rem;font-weight:900;
+    background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .about-role{color:var(--gray);font-size:0.9rem;margin:5px 0 20px;}
+  .skill-bars{margin-top:20px;text-align:left;}
+  .skill-item{margin-bottom:12px;}
+  .skill-label{
+    display:flex;justify-content:space-between;
+    font-family:'Rajdhani',sans-serif;
+    font-size:0.9rem;margin-bottom:5px;
+    color:var(--gray);
+  }
+  .skill-label span:last-child{color:var(--secondary);}
+  .skill-bar{
+    height:4px;background:rgba(255,255,255,0.08);
+    border-radius:2px;overflow:hidden;
+  }
+  .skill-fill{
+    height:100%;border-radius:2px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    box-shadow:0 0 8px var(--secondary);
+    width:0%;transition:width 1.5s ease;
+  }
+  .floating-badges{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .fb{
+    background:rgba(0,194,255,0.1);
+    border:1px solid rgba(0,194,255,0.2);
+    color:var(--secondary);
+    padding:4px 12px;border-radius:15px;
+    font-size:0.75rem;font-family:'Rajdhani',sans-serif;
+    letter-spacing:1px;
+  }
+  .about-text h3{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(1.5rem,3vw,2.2rem);
+    font-weight:900;margin-bottom:20px;
+    background:linear-gradient(135deg,var(--white),var(--secondary));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .about-text p{
+    color:var(--gray);line-height:1.9;
+    margin-bottom:15px;font-size:0.98rem;
+  }
+  .info-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:15px;margin:25px 0;
+  }
+  .info-item{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Rajdhani',sans-serif;
+  }
+  .info-icon{
+    width:35px;height:35px;
+    background:rgba(108,43,217,0.2);
+    border:1px solid rgba(108,43,217,0.3);
+    border-radius:8px;display:flex;
+    align-items:center;justify-content:center;
+    font-size:1rem;flex-shrink:0;
+  }
+  .info-label{color:var(--gray);font-size:0.8rem;}
+  .info-val{color:var(--white);font-size:0.95rem;font-weight:600;}
+
+  /* SERVICES */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:20px;
+  }
+  .service-card{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(108,43,217,0.2);
+    border-radius:18px;padding:28px 22px;
+    text-align:center;
+    transition:all 0.4s ease;
+    position:relative;overflow:hidden;
+    cursor:default;
+  }
+  .service-card::before{
+    content:'';position:absolute;
+    top:0;left:0;right:0;bottom:0;
+    background:linear-gradient(135deg,rgba(108,43,217,0.1),rgba(0,194,255,0.05));
+    opacity:0;transition:opacity 0.4s ease;
+  }
+  .service-card:hover::before{opacity:1;}
+  .service-card:hover{
+    border-color:rgba(0,194,255,0.5);
+    transform:translateY(-8px);
+    box-shadow:0 20px 50px rgba(108,43,217,0.25),0 0 30px rgba(0,194,255,0.1);
+  }
+  .service-icon{
+    width:65px;height:65px;margin:0 auto 18px;
+    background:linear-gradient(135deg,rgba(108,43,217,0.3),rgba(0,194,255,0.2));
+    border:1px solid rgba(108,43,217,0.4);
+    border-radius:18px;display:flex;
+    align-items:center;justify-content:center;
+    font-size:1.8rem;
+    transition:all 0.4s ease;
+    position:relative;z-index:1;
+  }
+  .service-card:hover .service-icon{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    box-shadow:0 10px 30px rgba(108,43,217,0.4);
+    transform:scale(1.1) rotate(5deg);
+  }
+  .service-title{
+    font-family:'Rajdhani',sans-serif;
+    font-size:1.05rem;font-weight:700;
+    color:var(--white);margin-bottom:8px;
+    letter-spacing:0.5px;position:relative;z-index:1;
+  }
+  .service-desc{
+    color:var(--gray);font-size:0.85rem;
+    line-height:1.6;position:relative;z-index:1;
+  }
+
+  /* PRICING */
+  .pricing-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;max-width:800px;margin:0 auto;
+  }
+  .pricing-card{
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(108,43,217,0.3);
+    border-radius:24px;padding:40px 35px;
+    text-align:center;
+    transition:all 0.4s ease;
+    position:relative;overflow:hidden;
+  }
+  .pricing-card.featured{
+    border-color:var(--secondary);
+    box-shadow:0 0 40px rgba(0,194,255,0.15);
+  }
+  .pricing-card::before{
+    content:'';position:absolute;
+    top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--primary),var(--secondary),transparent);
+  }
+  .pricing-card.featured::before{
+    background:linear-gradient(90deg,transparent,var(--secondary),var(--accent),transparent);
+  }
+  .pricing-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 30px 70px rgba(108,43,217,0.3);
+  }
+  .pricing-badge{
+    position:absolute;top:20px;right:20px;
+    background:linear-gradient(135deg,var(--accent),var(--primary));
+    color:#fff;padding:4px 12px;
+    border-radius:15px;font-size:0.75rem;
+    font-family:'Rajdhani',sans-serif;
+    font-weight:700;letter-spacing:1px;
+  }
+  .pricing-title{
+    font-family:'Orbitron',monospace;
+    font-size:1.1rem;font-weight:700;
+    color:var(--secondary);margin-bottom:25px;
+    letter-spacing:2px;
+  }
+  .price-main{
+    font-family:'Orbitron',monospace;
+    font-size:2.8rem;font-weight:900;
+    background:linear-gradient(135deg,var(--white),var(--secondary));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    margin-bottom:5px;
+  }
+  .price-unit{font-size:1rem;color:var(--gray);}
+  .price-usd{
+    color:var(--accent);font-size:0.9rem;
+    margin-bottom:25px;font-family:'Rajdhani',sans-serif;
+  }
+  .pricing-features{list-style:none;margin-bottom:30px;text-align:left;}
+  .pricing-features li{
+    padding:8px 0;color:var(--gray);
+    font-family:'Rajdhani',sans-serif;
+    font-size:0.95rem;display:flex;align-items:center;gap:10px;
+    border-bottom:1px solid rgba(255,255,255,0.04);
+  }
+  .pricing-features li::before{
+    content:'✦';color:var(--secondary);font-size:0.7rem;
+  }
+
+  /* WHY CHOOSE */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:20px;
+  }
+  .why-card{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(108,43,217,0.15);
+    border-radius:16px;padding:25px 20px;
+    text-align:center;transition:all 0.3s ease;
+    position:relative;overflow:hidden;
+  }
+  .why-card:hover{
+    border-color:var(--primary);
+    background:rgba(108,43,217,0.1);
+    transform:translateY(-5px);
+    box-shadow:var(--glow-purple);
+  }
+  .why-icon{
+    font-size:2.5rem;margin-bottom:15px;
+    display:block;
+    transition:transform 0.3s ease;
+  }
+  .why-card:hover .why-icon{transform:scale(1.2);}
+  .why-title{
+    font-family:'Rajdhani',sans-serif;
+    font-size:1rem;font-weight:700;
+    color:var(--white);margin-bottom:8px;
+  }
+  .why-desc{color:var(--gray);font-size:0.85rem;line-height:1.6;}
+
+  /* PORTFOLIO */
+  .portfolio-filter{
+    display:flex;gap:10px;flex-wrap:wrap;
+    justify-content:center;margin-bottom:40px;
+  }
+  .filter-btn{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(108,43,217,0.3);
+    color:var(--gray);padding:8px 18px;
+    border-radius:20px;cursor:pointer;
+    font-family:'Rajdhani',sans-serif;
+    font-size:0.9rem;font-weight:600;
+    letter-spacing:1px;
+    transition:all 0.3s ease;
+  }
+  .filter-btn.active,.filter-btn:hover{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    border-color:transparent;color:#fff;
+    box-shadow:var(--glow-purple);
+  }
+  .portfolio-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:20px;
+  }
+  .portfolio-item{
+    position:relative;border-radius:16px;
+    overflow:hidden;cursor:pointer;
+    transition:all 0.4s ease;
+    aspect-ratio:16/10;
+  }
+  .portfolio-item:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 60px rgba(108,43,217,0.4);
+  }
+  .portfolio-visual{
+    width:100%;height:100%;
+    transition:transform 0.5s ease;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;overflow:hidden;
+  }
+  .portfolio-item:hover .portfolio-visual{transform:scale(1.05);}
+  .portfolio-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(0deg,rgba(10,15,31,0.95) 0%,rgba(10,15,31,0.3) 60%,transparent 100%);
+    display:flex;flex-direction:column;
+    justify-content:flex-end;padding:20px;
+    transition:all 0.3s ease;
+  }
+  .portfolio-overlay-inner{
+    transform:translateY(10px);
+    transition:transform 0.3s ease;
+  }
+  .portfolio-item:hover .portfolio-overlay-inner{transform:translateY(0);}
+  .p-cat{
+    font-size:0.75rem;color:var(--secondary);
+    font-family:'Rajdhani',sans-serif;
+    letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;
+  }
+  .p-title{
+    font-family:'Rajdhani',sans-serif;
+    font-size:1rem;font-weight:700;color:#fff;
+  }
+  .p-icon{
+    position:absolute;top:15px;right:15px;
+    width:35px;height:35px;
+    background:rgba(0,194,255,0.2);
+    border:1px solid var(--secondary);
+    border-radius:8px;display:flex;
+    align-items:center;justify-content:center;
+    opacity:0;transition:opacity 0.3s ease;
+    font-size:0.9rem;
+  }
+  .portfolio-item:hover .p-icon{opacity:1;}
+
+  /* PORTFOLIO DESIGNS - Visual Placeholders */
+  .pv-presentation{
+    background:linear-gradient(135deg,#0d1a35,#1a0533);
+    width:100%;height:100%;
+    padding:20px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .pv-slide-header{
+    height:6px;
+    background:linear-gradient(90deg,#6C2BD9,#00C2FF);
+    border-radius:3px;margin-bottom:10px;width:70%;
+  }
+  .pv-slide-content{
+    display:flex;gap:10px;flex:1;
+    margin-top:10px;
+  }
+  .pv-left{flex:2;display:flex;flex-direction:column;gap:6px;}
+  .pv-line{height:4px;background:rgba(255,255,255,0.1);border-radius:2px;}
+  .pv-right{
+    flex:1;
+    background:linear-gradient(135deg,rgba(108,43,217,0.3),rgba(0,194,255,0.2));
+    border-radius:8px;
+  }
+  .pv-logo{
+    background:linear-gradient(135deg,#0a0f1f,#1a0a30);
+    width:100%;height:100%;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:15px;
+  }
+  .pv-logo-shape{
+    width:70px;height:70px;
+    background:linear-gradient(135deg,#6C2BD9,#FF4FD8);
+    border-radius:15px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Orbitron',monospace;font-size:1.5rem;
+    font-weight:900;color:#fff;
+    box-shadow:0 0 30px rgba(108,43,217,0.5);
+  }
+  .pv-poster{
+    background:linear-gradient(135deg,#0a0020,#001a2e);
+    width:100%;height:100%;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    padding:15px;position:relative;overflow:hidden;
+  }
+  .pv-poster::before{
+    content:'';position:absolute;
+    inset:0;background:radial-gradient(circle at center,rgba(108,43,217,0.2),transparent);
+  }
+  .pv-poster-text{
+    font-family:'Orbitron',monospace;
+    font-size:1.2rem;font-weight:900;
+    background:linear-gradient(135deg,#fff,#00C2FF);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    text-align:center;position:relative;z-index:1;
+  }
+  .pv-bc{
+    background:linear-gradient(135deg,#050810,#0d1a35);
+    width:100%;height:100%;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;
+  }
+  .pv-card-inner{
+    width:140px;background:linear-gradient(135deg,#6C2BD9,#00C2FF);
+    border-radius:10px;padding:15px;aspect-ratio:1.75;
+    display:flex;flex-direction:column;justify-content:space-between;
+    box-shadow:0 10px 30px rgba(108,43,217,0.4);
+  }
+  .pv-card-name{font-size:0.7rem;color:#fff;font-weight:700;font-family:'Orbitron',monospace;}
+  .pv-card-role{font-size:0.55rem;color:rgba(255,255,255,0.7);}
+  .pv-social{
+    background:linear-gradient(135deg,#0a0020,#001a2e);
+    width:100%;height:100%;
+    display:flex;align-items:center;justify-content:center;padding:15px;
+  }
+  .pv-post{
+    width:130px;height:130px;
+    background:linear-gradient(135deg,#1a0533,#001a2e);
+    border-radius:12px;border:2px solid rgba(108,43,217,0.3);
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:8px;padding:10px;
+  }
+  .pv-post-icon{font-size:2rem;}
+  .pv-post-line{width:70%;height:4px;background:linear-gradient(90deg,#6C2BD9,#FF4FD8);border-radius:2px;}
+  .pv-thumb{
+    background:linear-gradient(135deg,#050810,#0d0520);
+    width:100%;height:100%;
+    display:flex;align-items:center;justify-content:center;padding:15px;
+    position:relative;overflow:hidden;
+  }
+  .pv-thumb::before{
+    content:'PLAY ▶';
+    position:absolute;
+    font-size:2.5rem;color:rgba(255,79,216,0.5);
+    font-family:'Orbitron',monospace;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-slider{
+    overflow:hidden;position:relative;
+  }
+  .testimonials-track{
+    display:flex;gap:25px;
+    transition:transform 0.5s ease;
+  }
+  .testimonial-card{
+    min-width:320px;flex-shrink:0;
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(108,43,217,0.25);
+    border-radius:20px;padding:30px;
+    position:relative;
+  }
+  .testimonial-card::before{
+    content:'"';position:absolute;
+    top:-15px;left:25px;
+    font-size:5rem;color:var(--primary);
+    font-family:'Orbitron',monospace;
+    opacity:0.3;line-height:1;
+  }
+  .stars{
+    color:#FFD700;font-size:1.1rem;
+    margin-bottom:15px;letter-spacing:2px;
+  }
+  .testimonial-text{
+    color:var(--gray);line-height:1.8;
+    margin-bottom:20px;font-size:0.95rem;
+  }
+  .testimonial-author{
+    display:flex;align-items:center;gap:12px;
+  }
+  .author-avatar{
+    width:45px;height:45px;border-radius:50%;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Orbitron',monospace;font-weight:700;
+    font-size:1rem;color:#fff;flex-shrink:0;
+  }
+  .author-name{
+    font-family:'Rajdhani',sans-serif;
+    font-weight:700;color:#fff;font-size:0.95rem;
+  }
+  .author-country{color:var(--gray);font-size:0.8rem;}
+  .slider-controls{
+    display:flex;justify-content:center;gap:10px;margin-top:30px;
+  }
+  .slider-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,0.2);
+    cursor:pointer;transition:all 0.3s ease;
+    border:none;
+  }
+  .slider-dot.active{
+    background:var(--secondary);width:25px;border-radius:4px;
+    box-shadow:0 0 10px var(--secondary);
+  }
+
+  /* ORDER */
+  .order-wrap{
+    display:grid;grid-template-columns:1fr 1.5fr;
+    gap:50px;align-items:start;
+  }
+  .order-info h3{
+    font-family:'Orbitron',monospace;
+    font-size:1.5rem;font-weight:900;
+    margin-bottom:20px;
+    background:linear-gradient(135deg,var(--white),var(--secondary));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .order-info p{color:var(--gray);line-height:1.8;margin-bottom:20px;}
+  .order-features{list-style:none;}
+  .order-features li{
+    padding:10px 0;color:var(--gray);
+    display:flex;align-items:center;gap:10px;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    font-family:'Rajdhani',sans-serif;
+  }
+  .order-features li span:first-child{
+    color:var(--secondary);font-size:1.1rem;
+  }
+  .order-form{
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(108,43,217,0.25);
+    border-radius:24px;padding:40px;
+  }
+  .form-row{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:15px;
+  }
+  .form-group{margin-bottom:18px;}
+  .form-group label{
+    display:block;color:var(--gray);
+    font-family:'Rajdhani',sans-serif;
+    font-size:0.9rem;letter-spacing:1px;
+    margin-bottom:8px;font-weight:600;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea{
+    width:100%;background:rgba(255,255,255,0.05);
+    border:1px solid rgba(108,43,217,0.3);
+    border-radius:10px;padding:12px 15px;
+    color:#fff;font-family:'Inter',sans-serif;
+    font-size:0.9rem;outline:none;
+    transition:all 0.3s ease;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus{
+    border-color:var(--secondary);
+    box-shadow:0 0 15px rgba(0,194,255,0.15);
+    background:rgba(0,194,255,0.05);
+  }
+  .form-group select option{background:#0A0F1F;color:#fff;}
+  .form-group textarea{resize:vertical;min-height:100px;}
+  .file-upload-area{
+    border:2px dashed rgba(108,43,217,0.4);
+    border-radius:10px;padding:20px;
+    text-align:center;cursor:pointer;
+    transition:all 0.3s ease;
+  }
+  .file-upload-area:hover{
+    border-color:var(--secondary);
+    background:rgba(0,194,255,0.05);
+  }
+  .file-upload-area input{display:none;}
+  .file-upload-area p{color:var(--gray);font-size:0.9rem;}
+  .file-upload-area .upload-icon{font-size:2rem;margin-bottom:8px;}
+  .success-msg{
+    display:none;text-align:center;
+    padding:30px;
+  }
+  .success-msg.show{display:block;}
+  .success-icon{
+    font-size:4rem;margin-bottom:15px;
+    animation:successPop 0.5s ease;
+  }
+  @keyframes successPop{
+    0%{transform:scale(0);}
+    70%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+  }
+  .success-msg h3{
+    font-family:'Orbitron',monospace;
+    color:var(--secondary);margin-bottom:10px;
+  }
+  .success-msg p{color:var(--gray);}
+  .btn-submit{
+    width:100%;padding:15px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    border:none;border-radius:30px;
+    color:#fff;font-family:'Orbitron',monospace;
+    font-size:1rem;font-weight:700;
+    letter-spacing:2px;cursor:pointer;
+    transition:all 0.3s ease;
+    box-shadow:0 0 20px rgba(108,43,217,0.4);
+    position:relative;overflow:hidden;
+  }
+  .btn-submit:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 40px rgba(108,43,217,0.5);
+  }
+  .btn-submit::after{
+    content:'';position:absolute;
+    top:50%;left:50%;width:0;height:0;
+    background:rgba(255,255,255,0.15);
+    border-radius:50%;transform:translate(-50%,-50%);
+    transition:all 0.5s ease;
+  }
+  .btn-submit:active::after{width:300px;height:300px;opacity:0;}
+
+  /* PAYMENT */
+  .payment-wrap{
+    display:flex;flex-wrap:wrap;
+    gap:40px;align-items:center;justify-content:center;
+  }
+  .payment-card{
+    background:linear-gradient(135deg,rgba(108,43,217,0.15),rgba(0,194,255,0.05));
+    border:1px solid rgba(108,43,217,0.4);
+    border-radius:24px;padding:40px;
+    text-align:center;max-width:350px;width:100%;
+    position:relative;overflow:hidden;
+  }
+  .payment-card::before{
+    content:'';position:absolute;
+    top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));
+  }
+  .payment-logo{
+    width:80px;height:80px;margin:0 auto 20px;
+    background:linear-gradient(135deg,#00a651,#00c853);
+    border-radius:20px;display:flex;
+    align-items:center;justify-content:center;
+    font-size:0.8rem;font-weight:900;color:#fff;
+    font-family:'Orbitron',monospace;letter-spacing:1px;
+    box-shadow:0 0 30px rgba(0,200,83,0.3);
+  }
+  .payment-method-name{
+    font-family:'Orbitron',monospace;
+    font-size:1.5rem;font-weight:900;
+    color:var(--white);margin-bottom:8px;
+  }
+  .payment-num{
+    font-family:'Orbitron',monospace;
+    font-size:1.2rem;color:var(--secondary);
+    margin-bottom:5px;letter-spacing:2px;
+  }
+  .payment-name{
+    color:var(--accent);font-family:'Rajdhani',sans-serif;
+    font-size:1rem;font-weight:600;
+    margin-bottom:25px;
+  }
+  .qr-placeholder{
+    width:150px;height:150px;margin:0 auto 20px;
+    background:rgba(255,255,255,0.05);
+    border:2px solid rgba(108,43,217,0.3);
+    border-radius:16px;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:10px;
+    position:relative;overflow:hidden;
+  }
+  .qr-grid{
+    display:grid;grid-template-columns:repeat(7,1fr);
+    gap:3px;padding:15px;width:100%;
+  }
+  .qr-cell{
+    width:100%;aspect-ratio:1;
+    background:var(--primary);
+    border-radius:1px;opacity:0.3;
+  }
+  .qr-cell:nth-child(3n+1){opacity:1;}
+  .qr-cell:nth-child(5n+2){opacity:0.6;}
+  .qr-label{
+    position:absolute;
+    font-size:0.7rem;color:var(--secondary);
+    font-family:'Rajdhani',sans-serif;letter-spacing:1px;
+    bottom:5px;
+  }
+  .payment-steps{
+    max-width:350px;width:100%;
+  }
+  .payment-steps h3{
+    font-family:'Orbitron',monospace;
+    font-size:1.2rem;font-weight:700;
+    color:var(--secondary);margin-bottom:20px;
+  }
+  .step-item{
+    display:flex;align-items:flex-start;gap:15px;
+    margin-bottom:20px;
+  }
+  .step-num{
+    width:35px;height:35px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    border-radius:50%;display:flex;
+    align-items:center;justify-content:center;
+    font-family:'Orbitron',monospace;
+    font-size:0.9rem;font-weight:700;color:#fff;
+  }
+  .step-content h4{
+    font-family:'Rajdhani',sans-serif;
+    font-weight:700;color:#fff;margin-bottom:3px;
+  }
+  .step-content p{color:var(--gray);font-size:0.85rem;}
+
+  /* CONTACT */
+  .contact-wrap{
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:60px;align-items:center;
+  }
+  .contact-info h3{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(1.5rem,3vw,2rem);
+    font-weight:900;margin-bottom:20px;
+    background:linear-gradient(135deg,#fff,var(--secondary));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .contact-info p{
+    color:var(--gray);line-height:1.8;margin-bottom:30px;
+  }
+  .contact-phone{
+    display:flex;align-items:center;gap:15px;
+    margin-bottom:30px;
+  }
+  .phone-icon{
+    width:60px;height:60px;
+    background:linear-gradient(135deg,rgba(108,43,217,0.3),rgba(0,194,255,0.2));
+    border:1px solid rgba(108,43,217,0.4);
+    border-radius:16px;display:flex;
+    align-items:center;justify-content:center;
+    font-size:1.5rem;
+    animation:phonePulse 2s ease-in-out infinite;
+  }
+  @keyframes phonePulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(108,43,217,0.4);}
+    50%{box-shadow:0 0 0 15px rgba(108,43,217,0);}
+  }
+  .phone-num{
+    font-family:'Orbitron',monospace;
+    font-size:1.5rem;font-weight:700;
+    color:var(--secondary);
+  }
+  .phone-label{color:var(--gray);font-size:0.85rem;}
+  .contact-btns{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn-wa{
+    background:linear-gradient(135deg,#25D366,#128C7E);
+    color:#fff;
+  }
+  .btn-call{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:#fff;
+  }
+  .btn-copy{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(108,43,217,0.3);
+    color:var(--gray);cursor:pointer;
+    font-family:'Rajdhani',sans-serif;
+    font-size:1rem;font-weight:600;
+    letter-spacing:1px;
+  }
+  .btn-copy:hover{background:rgba(108,43,217,0.2);color:#fff;}
+  .contact-visual{
+    display:flex;align-items:center;justify-content:center;
+  }
+  .contact-card-visual{
+    background:rgba(108,43,217,0.08);
+    border:1px solid rgba(108,43,217,0.3);
+    border-radius:24px;padding:40px;
+    text-align:center;
+    max-width:350px;width:100%;
+    position:relative;overflow:hidden;
+  }
+  .contact-card-visual::before{
+    content:'';position:absolute;
+    top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--secondary),transparent);
+  }
+  .contact-avatar-big{
+    width:120px;height:120px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    border-radius:50%;margin:0 auto 20px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Orbitron',monospace;
+    font-size:2rem;font-weight:900;color:#fff;
+    box-shadow:0 0 40px rgba(108,43,217,0.4);
+    position:relative;
+  }
+  .online-badge{
+    position:absolute;bottom:5px;right:5px;
+    width:20px;height:20px;
+    background:#00ff88;border-radius:50%;
+    border:3px solid var(--bg);
+    animation:blink 2s ease-in-out infinite;
+  }
+  .contact-card-name{
+    font-family:'Orbitron',monospace;
+    font-size:1.3rem;font-weight:900;
+    color:var(--white);margin-bottom:5px;
+  }
+  .contact-card-title{color:var(--secondary);font-size:0.9rem;margin-bottom:20px;}
+  .contact-social{
+    display:flex;gap:12px;justify-content:center;margin-top:15px;
+  }
+  .soc-btn{
+    width:45px;height:45px;
+    border-radius:12px;display:flex;
+    align-items:center;justify-content:center;
+    font-size:1.2rem;cursor:pointer;
+    transition:all 0.3s ease;text-decoration:none;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(108,43,217,0.3);
+    color:var(--gray);
+  }
+  .soc-btn:hover{
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    border-color:transparent;color:#fff;
+    transform:translateY(-3px);
+    box-shadow:var(--glow-purple);
+  }
+
+  /* FOOTER */
+  footer{
+    background:rgba(0,0,0,0.4);
+    border-top:1px solid rgba(108,43,217,0.2);
+    padding:40px 0 20px;
+  }
+  .footer-inner{
+    text-align:center;
+  }
+  .footer-logo{
+    font-family:'Orbitron',monospace;
+    font-size:1.8rem;font-weight:900;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    margin-bottom:8px;letter-spacing:3px;
+  }
+  .footer-tagline{
+    color:var(--gray);font-family:'Rajdhani',sans-serif;
+    font-size:0.9rem;letter-spacing:2px;margin-bottom:20px;
+  }
+  .footer-nav{
+    display:flex;flex-wrap:wrap;gap:5px;
+    justify-content:center;margin-bottom:20px;
+  }
+  .footer-nav a{
+    color:var(--gray);text-decoration:none;
+    font-family:'Rajdhani',sans-serif;
+    font-size:0.85rem;letter-spacing:1px;
+    padding:5px 10px;transition:color 0.3s ease;
+  }
+  .footer-nav a:hover{color:var(--secondary);}
+  .footer-copy{
+    color:rgba(255,255,255,0.3);font-size:0.8rem;
+    font-family:'Rajdhani',sans-serif;letter-spacing:1px;
+  }
+  .footer-heart{color:var(--accent);}
+  .footer-line{
+    width:200px;height:1px;margin:20px auto;
+    background:linear-gradient(90deg,transparent,var(--primary),transparent);
+  }
+
+  /* SCROLL REVEAL */
+  .reveal{
+    opacity:0;transform:translateY(40px);
+    transition:all 0.8s ease;
+  }
+  .reveal.active{opacity:1;transform:translateY(0);}
+  .reveal-left{
+    opacity:0;transform:translateX(-40px);
+    transition:all 0.8s ease;
+  }
+  .reveal-left.active{opacity:1;transform:translateX(0);}
+  .reveal-right{
+    opacity:0;transform:translateX(40px);
+    transition:all 0.8s ease;
+  }
+  .reveal-right.active{opacity:1;transform:translateX(0);}
+  .reveal-zoom{
+    opacity:0;transform:scale(0.9);
+    transition:all 0.8s ease;
+  }
+  .reveal-zoom.active{opacity:1;transform:scale(1);}
+
+  /* NEON DIVIDER */
+  .neon-divider{
+    width:100%;height:1px;
+    background:linear-gradient(90deg,transparent,var(--primary),var(--secondary),var(--accent),transparent);
+    margin:0;opacity:0.4;
+  }
+
+  /* BACK TO TOP */
+  #back-top{
+    position:fixed;bottom:30px;right:30px;
+    width:45px;height:45px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    border:none;border-radius:50%;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;color:#fff;
+    box-shadow:var(--glow-purple);
+    opacity:0;visibility:hidden;
+    transition:all 0.3s ease;z-index:999;
+  }
+  #back-top.show{opacity:1;visibility:visible;}
+  #back-top:hover{transform:translateY(-3px);}
+
+  /* COUNTER */
+  .counters-section{
+    background:rgba(108,43,217,0.05);
+    border-top:1px solid rgba(108,43,217,0.15);
+    border-bottom:1px solid rgba(108,43,217,0.15);
+    padding:60px 0;
+  }
+  .counters-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:30px;text-align:center;
+  }
+  .counter-item{}
+  .counter-num{
+    font-family:'Orbitron',monospace;
+    font-size:clamp(2rem,4vw,3rem);font-weight:900;
+    background:linear-gradient(135deg,var(--secondary),var(--accent));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    display:block;
+  }
+  .counter-label{
+    color:var(--gray);font-family:'Rajdhani',sans-serif;
+    font-size:0.9rem;letter-spacing:1px;margin-top:5px;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;text-align:center;}
+    .hero-buttons{justify-content:center;}
+    .hero-stats{justify-content:center;}
+    .hero-desc{margin:0 auto 35px;}
+    .hero-visual{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .order-wrap{grid-template-columns:1fr;}
+    .contact-wrap{grid-template-columns:1fr;}
+  }
+  @media(max-width:768px){
+    .nav-links{display:none;}
+    .hamburger{display:flex;}
+    .form-row{grid-template-columns:1fr;}
+    .info-grid{grid-template-columns:1fr;}
+    .section{padding:70px 0;}
+    .order-form{padding:25px;}
+    .payment-wrap{flex-direction:column;}
+    .hero-name{font-size:2.5rem;}
+    .counters-grid{grid-template-columns:repeat(2,1fr);}
+    .container{padding:0 20px;}
+  }
+  @media(max-width:480px){
+    .hero-name{font-size:2rem;}
+    .portfolio-grid{grid-template-columns:1fr;}
+    .contact-btns{flex-direction:column;}
+    .contact-btns .btn{width:100%;justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-logo">MR999-GD</div>
+  <div class="loader-sub">Graphic Designer</div>
+  <div class="loader-ring">
+    <svg viewBox="0 0 120 120" width="120" height="120">
+      <circle class="c1" cx="60" cy="60" r="50"/>
+    </svg>
+    <svg viewBox="0 0 120 120" width="120" height="120" style="position:absolute;top:0;left:0;">
+      <circle class="c2" cx="60" cy="60" r="42"/>
+    </svg>
+    <svg viewBox="0 0 120 120" width="120" height="120" style="position:absolute;top:0;left:0;">
+      <circle class="c3" cx="60" cy="60" r="34" stroke-dasharray="150" stroke-dashoffset="80"/>
+    </svg>
+    <div class="loader-percent" id="loader-percent">0%</div>
+  </div>
+  <div class="loader-bar-wrap">
+    <div class="loader-bar" id="loader-bar"></div>
+  </div>
+  <div class="loader-text" id="loader-text">Initializing...</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">MR999-GD</a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#payment">Payment</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="close-menu" id="close-menu">✕</button>
+  <a href="#home" onclick="closeMobileMenu()">Home</a>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#services" onclick="closeMobileMenu()">Services</a>
+  <a href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+  <a href="#portfolio" onclick="closeMobileMenu()">Portfolio</a>
+  <a href="#order" onclick="closeMobileMenu()">Order</a>
+  <a href="#payment" onclick="closeMobileMenu()">Payment</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="section">
+  <div class="animated-bg">
+    <div class="bg-blob blob1"></div>
+    <div class="bg-blob blob2"></div>
+    <div class="bg-blob blob3"></div>
+  </div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">🇵🇰 Available for Work</div>
+        <div class="hero-title">Hi, I'm</div>
+        <div class="hero-name">Mr999-GD</div>
+        <div class="hero-typing-wrap">
+          Professional <span id="typing-text"></span>
+        </div>
+        <p class="hero-desc">
+          I create stunning, modern, and professional graphic designs that help businesses stand out. From presentations to logos, I deliver premium quality at affordable prices with fast turnaround.
+        </p>
+        <div class="hero-buttons">
+          <a href="#order" class="btn btn-primary">🚀 Hire Me</a>
+          <a href="#order" class="btn btn-accent">📋 Order Now</a>
+          <a href="#portfolio" class="btn btn-outline">🎨 View Portfolio</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num" data-target="500">0</div>
+            <div class="stat-label">Projects Done</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="200">0</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="3">0</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-target="100">0</div>
+            <div class="stat-label">% Satisfaction</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-illustration">
+          <div class="glow-orb orb1"></div>
+          <div class="glow-orb orb2"></div>
+          <div class="floating-icons">
+            <div class="fi fi1">🎨 Photoshop</div>
+            <div class="fi fi2">✍️ Illustrator</div>
+            <div class="fi fi3">📊 Slides</div>
+          </div>
+          <div class="workspace-card">
+            <div class="screen-top">
+              <div class="screen-dot sd1"></div>
+              <div class="screen-dot sd2"></div>
+              <div class="screen-dot sd3"></div>
+              <div class="screen-title">MR999-GD WORKSPACE</div>
+            </div>
+            <div class="design-workspace">
+              <div class="ps-toolbar">
+                <div class="tool-btn active">⬛</div>
+                <div class="tool-btn">🖊️</div>
+                <div class="tool-btn">🔵</div>
+                <div class="tool-btn">🔳</div>
+                <div class="tool-btn">🎨</div>
+                <div class="tool-btn">🔍</div>
+                <div class="tool-btn">✂️</div>
+                <div class="tool-btn">📐</div>
+              </div>
+              <div class="canvas-area">
+                <div class="slide-preview" style="width:100%;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                    <div style="flex:1;">
+                      <div class="slide-header"></div>
+                      <div class="slide-line"></div>
+                      <div class="slide-line"></div>
+                      <div class="slide-line" style="width:40%;"></div>
+                    </div>
+                    <div class="slide-accent"></div>
+                  </div>
+                  <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+                    <div style="height:30px;background:rgba(108,43,217,0.2);border-radius:4px;"></div>
+                    <div style="height:30px;background:rgba(0,194,255,0.15);border-radius:4px;"></div>
+                    <div style="height:30px;background:rgba(255,79,216,0.15);border-radius:4px;"></div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:10px;">
+                <div style="display:flex;gap:5px;">
+                  <div style="width:8px;height:8px;border-radius:50%;background:var(--primary);"></div>
+                  <div style="width:8px;height:8px;border-radius:50%;background:var(--secondary);"></div>
+                  <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);"></div>
+                </div>
+                <div style="font-size:0.6rem;color:var(--secondary);font-family:'Rajdhani',sans-serif;">DESIGNING...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- COUNTERS -->
+<div class="counters-section">
+  <div class="container">
+    <div class="counters-grid">
+      <div class="counter-item reveal">
+        <span class="counter-num" data-count="500">0</span>
+        <div class="counter-label">Projects Completed</div>
+      </div>
+      <div class="counter-item reveal">
+        <span class="counter-num" data-count="200">0</span>
+        <div class="counter-label">Happy Clients</div>
+      </div>
+      <div class="counter-item reveal">
+        <span class="counter-num" data-count="50">0</span>
+        <div class="counter-label">Slide Designs</div>
+      </div>
+      <div class="counter-item reveal">
+        <span class="counter-num" data-count="100">0</span>
+        <div class="counter-label">Satisfaction Rate %</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="neon-divider"></div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="animated-bg">
+    <div class="bg-blob blob2" style="top:auto;bottom:-100px;right:-100px;"></div>
+  </div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal-left">
+        <div class="about-img-wrap">
+          <div class="about-card-main">
+            <div class="about-avatar">M</div>
+            <div class="about-name-card">Mr999-GD</div>
+            <div class="about-role">Professional Graphic Designer 🇵🇰</div>
+            <div class="skill-bars">
+              <div class="skill-item">
+                <div class="skill-label"><span>Presentation Design</span><span>98%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="98"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Logo Design</span><span>90%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Poster Design</span><span>92%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Social Media Design</span><span>95%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+              </div>
+            </div>
+            <div class="floating-badges">
+              <span class="fb">Adobe PS</span>
+              <span class="fb">Illustrator</span>
+              <span class="fb">PowerPoint</span>
+              <span class="fb">Canva</span>
+              <span class="fb">Google Slides</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="badge">⚡ About Me</div>
+        <h3>Turning Ideas Into<br>Visual Masterpieces</h3>
+        <p>
+          I am a passionate Graphic Designer from Pakistan who creates professional, clean, modern, and eye-catching designs. My goal is to provide high-quality creative work at affordable prices while ensuring complete client satisfaction.
+        </p>
+        <p>
+          With expertise in Presentation Design, Logo Design, Poster Design, and Social Media Graphics, I help businesses and individuals communicate their brand story through stunning visuals. Every project I take on receives my full dedication and creative energy.
+        </p>
+        <p>
+          I specialize in PowerPoint and Google Slides presentations that not only look beautiful but also effectively communicate your message to your audience in a professional manner.
+        </p>
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-icon">🌍</div>
+            <div>
+              <div class="info-label">Location</div>
+              <div class="info-val">Pakistan 🇵🇰</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">💼</div>
+            <div>
+              <div class="info-label">Experience</div>
+              <div class="info-val">3+ Years</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">WhatsApp</div>
+              <div class="info-val">03098226311</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">✅</div>
+            <div>
+              <div class="info-label">Availability</div>
+              <div class="info-val">Open for Work</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#order" class="btn btn-primary">🚀 Hire Me Now</a>
+          <a href="#contact" class="btn btn-outline">💬 Let's Talk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="badge">🎨 My Services</div>
+      <h2>What I Create For You</h2>
+      <div class="title-line"></div>
+      <p>Professional design services tailored to your needs with premium quality and fast delivery.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">📊</div>
+        <div class="service-title">Presentation Design</div>
+        <div class="service-desc">Professional, modern presentations that captivate audiences and deliver your message effectively.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💻</div>
+        <div class="service-title">PowerPoint Slides</div>
+        <div class="service-desc">Custom PowerPoint presentations with premium layouts, animations, and professional graphics.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🖥️</div>
+        <div class="service-title">Google Slides</div>
+        <div class="service-desc">Beautiful Google Slides designs ready for online presentations and easy sharing.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🖼️</div>
+        <div class="service-title">Poster Design</div>
+        <div class="service-desc">Eye-catching posters for events, promotions, and announcements with stunning visuals.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📄</div>
+        <div class="service-title">Flyer Design</div>
+        <div class="service-desc">Creative flyers that grab attention and effectively promote your business or event.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⭐</div>
+        <div class="service-title">Logo Design</div>
+        <div class="service-desc">Unique, memorable logos that represent your brand identity professionally and creatively.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💼</div>
+        <div class="service-title">Business Cards</div>
+        <div class="service-desc">Professional business card designs that make a lasting first impression.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏆</div>
+        <div class="service-title">Certificates</div>
+        <div class="service-desc">Elegant certificate designs for awards, achievements, and professional recognition.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🎉</div>
+        <div class="service-title">Invitations</div>
+        <div class="service-desc">Beautiful invitation designs for weddings, events, and special occasions.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🎯</div>
+        <div class="service-title">Banners</div>
+        <div class="service-desc">Impactful banner designs for digital marketing and physical advertising needs.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📱</div>
+        <div class="service-title">Social Media Posts</div>
+        <div class="service-desc">Engaging social media graphics that boost your online presence and brand visibility.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">▶️</div>
+        <div class="service-title">YouTube Thumbnails</div>
+        <div class="service-desc">Click-worthy YouTube thumbnails that increase your video views and channel growth.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- PRICING -->
+<section id="pricing" class="section">
+  <div class="animated-bg">
+    <div class="bg-blob blob1" style="top:auto;bottom:-50px;left:auto;right:-100px;"></div>
+  </div>
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="badge">💰 Pricing Plans</div>
+      <h2>Affordable Premium Quality</h2>
+      <div class="title-line"></div>
+      <p>Transparent pricing with no hidden charges. Premium quality designs at the most affordable rates.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal-left">
+        <div class="pricing-title">SIMPLE PRESENTATION</div>
+        <div class="price-main">25 <span class="price-unit">PKR</span></div>
+        <div style="color:var(--gray);font-size:0.8rem;margin-bottom:5px;">per slide</div>
+        <div class="price-usd">≈ $0.09 USD per slide</div>
+        <ul class="pricing-features">
+          <li>Clean & Professional Layout</li>
+          <li>Professional Typography</li>
+          <li>Basic Icons & Graphics</li>
+          <li>Standard Color Scheme</li>
+          <li>Fast Delivery (24-48 hrs)</li>
+          <li>Free Revisions (2x)</li>
+        </ul>
+        <a href="#order" class="btn btn-outline" style="width:100%;justify-content:center;">📋 Order Now</a>
+      </div>
+      <div class="pricing-card featured reveal-right">
+        <div class="pricing-badge">⭐ Popular</div>
+        <div class="pricing-title">PROFESSIONAL PRESENTATION</div>
+        <div class="price-main">50 <span class="price-unit">PKR</span></div>
+        <div style="color:var(--gray);font-size:0.8rem;margin-bottom:5px;">per slide</div>
+        <div class="price-usd">≈ $0.18 USD per slide</div>
+        <ul class="pricing-features">
+          <li>Premium Custom Layout</li>
+          <li>High Quality Icons</li>
+          <li>Custom Graphics & Illustrations</li>
+          <li>Modern Professional Design</li>
+          <li>Smooth Slide Animations</li>
+          <li>Attractive Color Scheme</li>
+          <li>Fast Delivery (12-24 hrs)</li>
+          <li>Unlimited Revisions</li>
+        </ul>
+        <a href="#order" class="btn btn-primary" style="width:100%;justify-content:center;">🚀 Order Now</a>
+      </div>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:30px;color:var(--gray);font-family:'Rajdhani',sans-serif;">
+      💬 Need a custom quote? <a href="#contact" style="color:var(--secondary);text-decoration:none;">Contact me directly</a> for logos, posters, and other designs.
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- WHY CHOOSE ME -->
+<section class="section">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="badge">💎 Why Choose Me</div>
+      <h2>What Makes Me Different</h2>
+      <div class="title-line"></div>
+      <p>I don't just create designs — I create experiences that represent your brand.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">💡</span>
+        <div class="why-title">Creative Ideas</div>
+        <div class="why-desc">Unique and innovative design concepts that stand out from the crowd.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🏆</span>
+        <div class="why-title">Premium Quality</div>
+        <div class="why-desc">Pixel-perfect designs that meet international quality standards.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">⚡</span>
+        <div class="why-title">Fast Delivery</div>
+        <div class="why-desc">Quick turnaround without compromising on quality or creativity.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">💰</span>
+        <div class="why-title">Affordable Pricing</div>
+        <div class="why-desc">Premium quality designs at prices that don't break the bank.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🤝</span>
+        <div class="why-title">Professional Communication</div>
+        <div class="why-desc">Clear, timely, and professional communication throughout the project.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">😊</span>
+        <div class="why-title">Client Satisfaction</div>
+        <div class="why-desc">Your satisfaction is my priority. I work until you're completely happy.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">✨</span>
+        <div class="why-title">Modern Designs</div>
+        <div class="why-desc">Up-to-date with the latest design trends and aesthetics.</div>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">🎨</span>
+        <div class="why-title">Unlimited Creativity</div>
+        <div class="why-desc">No limits to creativity — from simple to complex, I do it all.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="badge">🎨 Portfolio</div>
+      <h2>My Creative Work</h2>
+      <div class="title-line"></div>
+      <p>A showcase of my best design projects across various categories.</p>
+    </div>
+    <div class="portfolio-filter reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="presentation">Presentations</button>
+      <button class="filter-btn" data-filter="logo">Logos</button>
+      <button class="filter-btn" data-filter="poster">Posters</button>
+      <button class="filter-btn" data-filter="social">Social Media</button>
+      <button class="filter-btn" data-filter="other">Other</button>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal" data-cat="presentation">
+        <div class="portfolio-visual">
+          <div class="pv-presentation" style="background:linear-gradient(135deg,#0d1a35,#1a0533);">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+              <div style="width:30px;height:30px;background:linear-gradient(135deg,#6C2BD9,#00C2FF);border-radius:6px;"></div>
+              <div style="flex:1;">
+                <div class="pv-slide-header"></div>
+                <div style="height:3px;background:rgba(255,255,255,0.05);border-radius:2px;width:40%;margin-top:4px;"></div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:5px;">
+              <div>
+                <div class="pv-line"></div>
+                <div class="pv-line" style="width:80%;"></div>
+                <div class="pv-line" style="width:60%;"></div>
+                <div style="margin-top:8px;display:flex;gap:5px;">
+                  <div style="height:20px;flex:1;background:rgba(108,43,217,0.2);border-radius:3px;"></div>
+                  <div style="height:20px;flex:1;background:rgba(0,194,255,0.15);border-radius:3px;"></div>
+                </div>
+              </div>
+              <div style="background:linear-gradient(135deg,rgba(108,43,217,0.3),rgba(0,194,255,0.15));border-radius:8px;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-inner">
+            <div class="p-cat">Presentation</div>
+            <div class="p-title">Business Presentation</div>
+          </div>
+        </div>
+        <div class="p-icon">👁️</div>
+      </div>
+
+      <div class="portfolio-item reveal" data-cat="presentation">
+        <div class="portfolio-visual">
+          <div class="pv-presentation" style="background:linear-gradient(135deg,#0a1a10,#0a1030);">
+            <div style="text-align:center;margin-bottom:8px;">
+              <div style="width:40px;height:40px;background:linear-gradient(135deg,#00C2FF,#6C2BD9);border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🎓</div>
+              <div style="height:5px;background:linear-gradient(90deg,#00C2FF,#6C2BD9);border-radius:2px;width:60%;margin:0 auto 6px;"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">
+              <div style="background:rgba(0,194,255,0.1);border:1px solid rgba(0,194,255,0.2);border-radius:5px;padding:6px;text-align:center;">
+                <div style="font-size:0.8rem;color:var(--secondary);font-family:'Rajdhani',sans-serif;">01</div>
+              </div>
+              <div style="background:rgba(108,43,217,0.1);border:1px solid rgba(108,43,217,0.2);border-radius:5px;padding:6px;text-align:center;">
+                <div style="font-size:0.8rem;color:var(--primary);font-family:'Rajdhani',sans-serif;">02</div>
+              </div>
+              <div style="background:rgba(255,79,216,0.1);border:1px solid rgba(255,79,216,0.2);border-radius:5px;padding:6px;text-align:center;">
+                <div style="font-size:0.8rem;color:var(--accent);font-family:'Rajdhani',sans-serif;">03</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-inner">
+            <div class="p-cat">Presentation</div>
+            <div class="p-title">Educational Slides</div>
+          </div>
+        </div>
+        <div class="p-icon">👁️</div>
+      </div>
+
+      <div class="portfolio-item reveal" data-cat="presentation">
+        <div class="portfolio-visual">
+          <div class="pv-presentation" style="background:linear-gradient(135deg,#1a0010,#001a1a);">
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <div style="width:35px;height:35px;background:linear-gradient(135deg,#FF4FD8,#6C2BD9);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">🏥</div>
+              <div style="flex:1;">
+                <div style="height:5px;background:linear-gradient(90deg,#FF4FD8,#00C2FF);border-radius:2px;width:70%;margin-bottom:4px;"></div>
+                <div style="height:3px;background:rgba(255,255,255,0.08);border-radius:2px;width:50%;"></div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <div style="background:rgba(255,79,216,0.08);border:1px solid rgba(255,79,216,0.15);border-radius:5px;padding:8px;">
+                <div style="height:3px;background:rgba(255,79,216,0.3);border-radius:1px;margin-bottom:4px;"></div>
+                <div style="height:3px;background:rgba(255,255,255,0.06);border-radius:1px;"></div>
+              </div>
+              <div style="background:rgba(0,194,255,0.08);border:1px solid rgba(0,194,255,0.15);border-radius:5px;padding:8px;">
+                <div style="height:3px;background:rgba(0,194,255,0.3);border-radius:1px;margin-bottom:4px;"></div>
+                <div style="height:3px;background:rgba(255,255,255,0.06);border-radius:1px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-inner">
+            <div class="p-cat">Presentation</div>
+            <div class="p-title">Medical Presentation</div>
+          </div>
+        </div>
+        <div class="p-icon">👁️</div>
+      </div>
+
+      <div class="portfolio-item reveal" data-cat="logo">
+        <div class="portfolio-visual">
+          <div class="pv-logo">
+            <div class="pv-logo-shape">M</div>
+            <div style="text-align:center;">
+              <div style="font-family:'Orbitron',monospace;font-size:0.9rem;color:#fff;letter-spacing:2px;">BRAND NAME</div>
+              <div style="font-size:0.6rem;color:var(--gray);letter-spacing:3px;margin-top:2px;">COMPANY</div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:5px;">
+              <div style="width:20px;height:20px;border-radius:50%;background:#6C2BD9;"></div>
+              <div style="width:20px;height:20px;border-radius:50%;background:#00C2FF;"></div>
+              <div style="width:20px;height:20px;border-radius:50%;background:#FF4FD8;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-inner">
+            <div class="p-cat">Logo Design</div>
+            <div class="p-title">Brand Logo Design</div>
+          </div>
+        </div>
+        <div class="p-icon">👁️</div>
+      </div>
+
+      <div class="portfolio-item reveal" data-cat="poster">
+        <div class="portfolio-visual">
+          <div class="pv-poster">
+            <div style="position:absolute;top:10px;left:10px;width:30px;height:30px;border-top:2px solid var(--primary);border-left:2px solid var(--primary);border-radius:3px 0 0 0;"></div>
+            <div style="position:absolute;bottom:10px;right:10px;width:30px;height:30px;border-bottom:2px solid var(--secondary);border-right:2px solid var(--secondary);border-radius:0 0 3px 0;"></div>
+            <div class="pv-poster-text">
+              SALE<br>
+              <span style="font-size:2rem;background:linear-gradient(135deg,#FF4FD8,#6C2BD9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">50%</span><br>
+              OFF
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-inner">
+            <div class="p-cat">Poster Design</div>
+            <div class="p-title">Marketing Poster</div>
+          </div>
+        </div>
+        <div class="p-icon">👁️</div>
+      </div>
+
+      <div class="portfolio-item reveal" data-cat="other">
+        <div class="portfolio-visual">
+          <div class="pv-bc">
+            <div class="pv-card-inner">
+              <div>
+                <div class="pv-card-name">MR999-GD</div>
+                <div class="pv-card-role">Graphic Designer</div>
+              </div>
+              <div>
+                <div style="height:1px;background:rgba(255,255,255,0.2);margin-bottom:5px;"></div>
+                <div style="font-size:0.5rem;color:rgba(255,255,255,0.6);">+92 309 8226311</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-inner">
+            <div class="p-cat">Business Card</div>
+            <div class="p-title">Professional Business Card</div>
+          </div>
+        </div>
+        <div class="p-icon">👁️</div>
+      </div>
+
+      <div class="portfolio-item reveal" data-cat="social">
+        <div class="portfolio-visual">
+          <div class="pv-social">
+            <div class="pv-post">
+              <div class="pv-post-icon">📱</div>
+              <div class="pv-post-line"></div>
+              <div style="font-size:0.6rem;color:var(--gray);font-family:'Rajdhani',sans-serif;letter-spacing:1px;">SOCIAL POST</div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-inner">
+            <div class="p-cat">Social Media</div>
+            <div class="p-title">Instagram Post Design</div>
+          </div>
+        </div>
+        <div class="p-icon">👁️</div>
+      </div>
+
+      <div class="portfolio-item reveal" data-cat="other">
+        <div class="portfolio-visual">
+          <div class="pv-thumb">
+            <div style="text-align:center;position:relative;z-index:1;width:100%;padding:15px;">
+              <div style="font-family:'Orbitron',monospace;font-size:0.8rem;color:#FF4FD8;letter-spacing:1px;margin-bottom:5px;">YOUTUBE</div>
+              <div style="font-family:'Orbitron',monospace;font-size:1rem;color:#fff;font-weight:900;text-shadow:0 0 15px rgba(255,79,216,0.5);">THUMBNAIL</div>
+              <div style="display:flex;align-items:center;justify-content:center;margin-top:10px;gap:5px;">
+                <div style="width:30px;height:30px;background:linear-gradient(135deg,#FF4FD8,#6C2BD9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;">▶</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-inner">
+            <div class="p-cat">Thumbnail</div>
+            <div class="p-title">YouTube Thumbnail</div>
+          </div>
+        </div>
+        <div class="p-icon">👁️</div>
+      </div>
+
+      <div class="portfolio-item reveal" data-cat="presentation">
+        <div class="portfolio-visual">
+          <div class="pv-presentation" style="background:linear-gradient(135deg,#0a0020,#000a1f);">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+              <div style="font-size:1rem;">💻</div>
+              <div style="height:5px;background:linear-gradient(90deg,#00C2FF,#FF4FD8);border-radius:2px;flex:1;"></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr;gap:5px;">
+              <div style="background:rgba(0,194,255,0.05);border:1px solid rgba(0,194,255,0.1);border-radius:5px;padding:6px;display:flex;gap:6px;align-items:center;">
+                <div style="width:8px;height:8px;background:#00C2FF;border-radius:2px;"></div>
+                <div style="height:3px;background:rgba(255,255,255,0.1);border-radius:1px;flex:1;"></div>
+              </div>
+              <div style="background:rgba(108,43,217,0.05);border:1px solid rgba(108,43,217,0.1);border-radius:5px;padding:6px;display:flex;gap:6px;align-items:center;">
+                <div style="width:8px;height:8px;background:#6C2BD9;border-radius:2px;"></div>
+                <div style="height:3px;background:rgba(255,255,255,0.1);border-radius:1px;flex:1;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-overlay-inner">
+            <div class="p-cat">Presentation</div>
+            <div class="p-title">Technology Presentation</div>
+          </div>
+        </div>
+        <div class="p-icon">👁️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="badge">⭐ Testimonials</div>
+      <h2>What Clients Say</h2>
+      <div class="title-line"></div>
+      <p>Real feedback from satisfied clients around the world.</p>
+    </div>
+    <div class="testimonials-slider reveal">
+      <div class="testimonials-track" id="testimonials-track">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Absolutely incredible work! Mr999-GD created the most professional presentation I've ever seen. Fast delivery and perfect results. Highly recommended to everyone!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div>
+              <div class="author-name">Ahmed Khan</div>
+              <div class="author-country">🇵🇰 Pakistan</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Amazing presentation design! The slides were beautiful, modern, and exactly what I needed for my university project. Will definitely order again!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div>
+              <div class="author-name">Sara Williams</div>
+              <div class="author-country">🇬🇧 United Kingdom</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Professional designer with outstanding creative ideas. The logo he designed for my business is perfect. Very affordable and extremely talented!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">M</div>
+            <div>
+              <div class="author-name">Muhammad Ali</div>
+              <div class="author-country">🇸🇦 Saudi Arabia</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Best graphic designer I've ever worked with! Delivered my business presentation in just a few hours. The quality exceeded all my expectations!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div>
+              <div class="author-name">Rahul Sharma</div>
+              <div class="author-country">🇮🇳 India</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Excellent communication, super fast delivery, and the design was absolutely stunning. My YouTube channel grew significantly after the thumbnail redesign!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">F</div>
+            <div>
+              <div class="author-name">Fatima Al-Rashid</div>
+              <div class="author-country">🇦🇪 UAE</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Very affordable pricing for such premium quality work. I ordered 50 slides and got them all perfectly designed. 100% recommended for anyone needing design work!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">Z</div>
+            <div>
+              <div class="author-name">Zara Ahmed</div>
+              <div class="author-country">🇵🇰 Pakistan</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls" id="slider-dots"></div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ORDER -->
+<section id="order" class="section">
+  <div class="animated-bg">
+    <div class="bg-blob blob3" style="bottom:auto;top:-50px;left:auto;right:-100px;"></div>
+  </div>
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="badge">📋 Place Order</div>
+      <h2>Order Your Design</h2>
+      <div class="title-line"></div>
+      <p>Fill in the details below and I'll get back to you within 24 hours with a confirmation.</p>
+    </div>
+    <div class="order-wrap">
+      <div class="order-info reveal-left">
+        <h3>Let's Create Something Amazing Together</h3>
+        <p>Ready to take your brand to the next level? Fill in the order form and I'll deliver premium quality designs that exceed your expectations.</p>
+        <ul class="order-features">
+          <li><span>✦</span><span>Free consultation before starting</span></li>
+          <li><span>✦</span><span>Regular progress updates</span></li>
+          <li><span>✦</span><span>Revisions until you're satisfied</span></li>
+          <li><span>✦</span><span>Fast and secure file delivery</span></li>
+          <li><span>✦</span><span>Source files available on request</span></li>
+          <li><span>✦</span><span>Professional after-sales support</span></li>
+        </ul>
+        <div style="margin-top:25px;padding:20px;background:rgba(0,194,255,0.05);border:1px solid rgba(0,194,255,0.2);border-radius:16px;">
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.9rem;color:var(--secondary);letter-spacing:1px;margin-bottom:5px;">📞 QUICK ORDER VIA WHATSAPP</div>
+          <div style="font-family:'Orbitron',monospace;font-size:1.2rem;color:#fff;">03098226311</div>
+          <div style="color:var(--gray);font-size:0.85rem;margin-top:5px;">Send your requirements directly</div>
+        </div>
+      </div>
+      <div class="order-form reveal-right">
+        <div id="order-form-wrap">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="fname" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <label>Country *</label>
+              <input type="text" id="fcountry" placeholder="Your country">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="femail" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Number *</label>
+              <input type="tel" id="fwhatsapp" placeholder="+92 300 0000000">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Project Type *</label>
+              <select id="ftype">
+                <option value="">Select project type</option>
+                <option>Presentation Design (PowerPoint)</option>
+                <option>Presentation Design (Google Slides)</option>
+                <option>Logo Design</option>
+                <option>Poster Design</option>
+                <option>Flyer Design</option>
+                <option>Business Card</option>
+                <option>Certificate Design</option>
+                <option>Invitation Design</option>
+                <option>Banner Design</option>
+                <option>Social Media Post</option>
+                <option>YouTube Thumbnail</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Number of Slides</label>
+              <input type="number" id="fslides" placeholder="e.g. 10 slides" min="1">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Budget (PKR)</label>
+              <input type="text" id="fbudget" placeholder="e.g. 500 PKR">
+            </div>
+            <div class="form-group">
+              <label>Delivery Time</label>
+              <select id="fdelivery">
+                <option value="">Select deadline</option>
+                <option>6 Hours (Urgent)</option>
+                <option>12 Hours</option>
+                <option>24 Hours</option>
+                <option>2-3 Days</option>
+                <option>5-7 Days</option>
+                <option>Flexible</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Project Description *</label>
+            <textarea id="fdesc" placeholder="Describe your project in detail. Include topic, style preference, color scheme, target audience, and any specific requirements..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Reference Files (Optional)</label>
+            <div class="file-upload-area" onclick="document.getElementById('ffile').click()">
+              <input type="file" id="ffile" multiple accept="image/*,.pdf,.pptx,.docx">
+              <div class="upload-icon">📎</div>
+              <p>Click to upload reference images or files</p>
+              <p style="font-size:0.75rem;margin-top:4px;color:rgba(160,174,192,0.6);">PNG, JPG, PDF, PPTX accepted</p>
+            </div>
+          </div>
+          <button class="btn-submit" onclick="submitOrder()">
+            🚀 SUBMIT ORDER
+          </button>
+        </div>
+        <div class="success-msg" id="success-msg">
+          <div class="success-icon">🎉</div>
+          <h3>Order Submitted Successfully!</h3>
+          <p style="margin:10px 0 20px;">Thank you for your order! I'll contact you within 24 hours via WhatsApp or Email to confirm and begin your project.</p>
+          <a href="https://wa.me/923098226311" class="btn btn-primary" target="_blank">💬 WhatsApp Me Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- PAYMENT -->
+<section id="payment" class="section">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="badge">💳 Payment</div>
+      <h2>Payment Method</h2>
+      <div class="title-line"></div>
+      <p>Simple and secure payment process to get your project started.</p>
+    </div>
+    <div class="payment-wrap">
+      <div class="payment-card reveal-left">
+        <div class="payment-logo">Easypaisa</div>
+        <div class="payment-method-name">Easypaisa</div>
+        <div class="payment-num">0309-8226311</div>
+        <div class="payment-name">Account: Laiba Tariq</div>
+        <div class="qr-placeholder">
+          <div class="qr-grid">
+            <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+            <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+            <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+            <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+            <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+            <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+          </div>
+          <span class="qr-label">QR Code</span>
+        </div>
+        <div style="background:rgba(0,194,255,0.08);border:1px solid rgba(0,194,255,0.2);border-radius:12px;padding:15px;">
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.8rem;color:var(--secondary);letter-spacing:2px;margin-bottom:5px;">⚡ IMPORTANT NOTE</div>
+          <div style="color:var(--gray);font-size:0.85rem;line-height:1.6;">Send screenshot of payment via WhatsApp after transfer to confirm your order.</div>
+        </div>
+      </div>
+      <div class="payment-steps reveal-right">
+        <h3>How to Pay</h3>
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Place Your Order</h4>
+            <p>Fill in the order form with all project details and submit it.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Receive Confirmation</h4>
+            <p>I'll confirm your order and share the total amount via WhatsApp.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Send Payment</h4>
+            <p>Transfer the amount to Easypaisa: 03098226311 (Laiba Tariq).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Share Screenshot</h4>
+            <p>Send the payment screenshot on WhatsApp to activate your order.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Get Your Design</h4>
+            <p>Receive your premium quality design within the agreed timeframe.</p>
+          </div>
+        </div>
+        <a href="https://wa.me/923098226311" target="_blank" class="btn btn-primary" style="margin-top:10px;">💬 Contact on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="badge">📞 Contact</div>
+      <h2>Let's Work Together</h2>
+      <div class="title-line"></div>
+      <p>Have a project in mind? Let's discuss and create something amazing!</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info reveal-left">
+        <h3>Ready to Start Your Project?</h3>
+        <p>Whether you need a presentation, logo, poster, or any other design — I'm here to help. Reach out through WhatsApp for the fastest response.</p>
+        <div class="contact-phone">
+          <div class="phone-icon">📞</div>
+          <div>
+            <div class="phone-label">Phone / WhatsApp</div>
+            <div class="phone-num">03098226311</div>
+          </div>
+        </div>
+        <div class="contact-btns">
+          <a href="https://wa.me/923098226311" target="_blank" class="btn btn-wa">
+            💬 WhatsApp
+          </a>
+          <a href="tel:+923098226311" class="btn btn-call">
+            📞 Call Now
+          </a>
+          <button class="btn btn-copy" onclick="copyNumber()" id="copy-btn">
+            📋 Copy Number
+          </button>
+        </div>
+        <div style="margin-top:30px;padding:20px;background:rgba(108,43,217,0.08);border:1px solid rgba(108,43,217,0.2);border-radius:16px;">
+          <div style="font-family:'Rajdhani',sans-serif;font-size:0.85rem;color:var(--gray);letter-spacing:1px;">⏰ RESPONSE TIME</div>
+          <div style="font-family:'Orbitron',monospace;font-size:1rem;color:var(--secondary);margin-top:5px;">Within 2-4 Hours</div>
+          <div style="color:var(--gray);font-size:0.8rem;margin-top:3px;">Available 7 days a week</div>
+        </div>
+      </div>
+      <div class="contact-visual reveal-right">
+        <div class="contact-card-visual">
+          <div class="contact-avatar-big">
+            M
+            <div class="online-badge"></div>
+          </div>
+          <div class="contact-card-name">Mr999-GD</div>
+          <div class="contact-card-title">Professional Graphic Designer 🇵🇰</div>
+          <div style="color:var(--gray);font-size:0.9rem;line-height:1.7;">
+            I'm available for freelance design projects. Let's collaborate and create something truly amazing together!
+          </div>
+          <div class="contact-social">
+            <a href="https://wa.me/923098226311" target="_blank" class="soc-btn" title="WhatsApp">💬</a>
+            <a href="tel:+923098226311" class="soc-btn" title="Call">📞</a>
+            <a href="#order" class="soc-btn" title="Order">📋</a>
+            <a href="#portfolio" class="soc-btn" title="Portfolio">🎨</a>
+          </div>
+          <div style="margin-top:20px;padding:15px;background:rgba(0,194,255,0.05);border:1px solid rgba(0,194,255,0.15);border-radius:12px;">
+            <div style="font-family:'Rajdhani',sans-serif;font-size:0.8rem;color:var(--secondary);letter-spacing:2px;margin-bottom:5px;">CURRENT STATUS</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:8px;height:8px;background:#00ff88;border-radius:50%;animation:blink 2s infinite;"></div>
+              <span style="color:#fff;font-family:'Rajdhani',sans-serif;font-weight:600;">Available for New Projects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">MR999-GD</div>
+      <div class="footer-tagline">Creative Graphic Designer | Presentation Designer | Visual Content Creator</div>
+      <div class="footer-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#order">Order</a>
+        <a href="#payment">Payment</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-line"></div>
+      <div class="footer-copy">
+        © 2026 <span style="color:var(--secondary);">Mr999-GD</span> | Professional Graphic Designer | Made with <span class="footer-heart">❤️</span> in Pakistan 🇵🇰
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+// ==================== LOADING SCREEN ====================
+const loadingMessages = ['Initializing...', 'Loading Assets...', 'Preparing Workspace...', 'Almost Ready...', 'Welcome!'];
+let progress = 0;
+const loaderBar = document.getElementById('loader-bar');
+const loaderPercent = document.getElementById('loader-percent');
+const loaderText = document.getElementById('loader-text');
+
+const loadInterval = setInterval(() => {
+  progress += Math.random() * 3 + 1;
+  if (progress >= 100) {
+    progress = 100;
+    clearInterval(loadInterval);
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hide');
+      document.body.style.overflow = 'auto';
+      initAnimations();
+    }, 500);
+  }
+  loaderBar.style.width = progress + '%';
+  loaderPercent.textContent = Math.floor(progress) + '%';
+  const msgIndex = Math.floor((progress / 100) * (loadingMessages.length - 1));
+  loaderText.textContent = loadingMessages[msgIndex];
+}, 50);
+
+document.body.style.overflow = 'hidden';
+
+// ==================== CUSTOM CURSOR ====================
+const cursor = document.getElementById('cursor');
+const cursorTrail = document.getElementById('cursor-trail');
+let mouseX = 0, mouseY = 0;
+let trailX = 0, trailY = 0;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.left = mouseX - 6 + 'px';
+  cursor.style.top = mouseY - 6 + 'px';
+});
+
+function animateCursorTrail() {
+  trailX += (mouseX - trailX) * 0.12;
+  trailY += (mouseY - trailY) * 0.12;
+  cursorTrail.style.left = trailX - 15 + 'px';
+  cursorTrail.style.top = trailY - 15 + 'px';
+  requestAnimationFrame(animateCursorTrail);
+}
+animateCursorTrail();
+
+document.querySelectorAll('a, button, .btn, .service-card, .why-card, .portfolio-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    cursorTrail.style.transform = 'scale(1.5)';
+    cursorTrail.style.borderColor = 'var(--accent)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    cursorTrail.style.transform = 'scale(1)';
+    cursorTrail.style.borderColor = 'var(--primary)';
+  });
+});
+
+// ==================== PARTICLES ====================
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function createParticle() {
+  return {
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 2 + 0.5,
+    speedX: (Math.random() - 0.5) * 0.5,
+    speedY: (Math.random() - 0.5) * 0.5,
+    opacity: Math.random() * 0.5 + 0.1,
+    color: ['rgba(108,43,217,', 'rgba(0,194,255,', 'rgba(255,79,216,'][Math.floor(Math.random() * 3)]
+  };
+}
+
+for (let i = 0; i < 100; i++) particles.push(createParticle());
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.x += p.speedX;
+    p.y += p.speedY;
+    if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color + p.opacity + ')';
+    ctx.fill();
+  });
+
+  // Draw connections
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(108,43,217,${0.05 * (1 - dist / 120)})`;
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ==================== NAVBAR ====================
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+  
+  // Back to top
+  const backTop = document.getElementById('back-top');
+  if (window.scrollY > 500) backTop.classList.add('show');
+  else backTop.classList.remove('show');
+
+  // Active nav links
+  const sections = document.querySelectorAll('section[id]');
+  sections.forEach(section => {
+    const top = section.offsetTop - 100;
+    const bottom = top + section.offsetHeight;
+    if (window.scrollY >= top && window.scrollY < bottom) {
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      const activeLink = document.querySelector(`.nav-links a[href="#${section.id}"]`);
+      if (activeLink) activeLink.classList.add('active');
+    }
+  });
+});
+
+// Mobile menu
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.add('open');
+});
+document.getElementById('close-menu').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.remove('open');
+});
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+// ==================== TYPING ANIMATION ====================
+const typingTexts = [
+  'Graphic Designer', 'Presentation Designer', 'Logo Designer',
+  'Poster Designer', 'Flyer Designer', 'Social Media Designer',
+  'Business Card Designer', 'Creative Designer', 'Thumbnail Designer',
+  'Presentation Expert'
+];
+let typingIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+const typingEl = document.getElementById('typing-text');
+
+function typeAnimation() {
+  const current = typingTexts[typingIndex];
+  if (isDeleting) {
+    typingEl.textContent = current.substring(0, charIndex - 1);
+    charIndex--;
+    if (charIndex === 0) {
+      isDeleting = false;
+      typingIndex = (typingIndex + 1) % typingTexts.length;
+      setTimeout(typeAnimation, 500);
+      return;
+    }
+    setTimeout(typeAnimation, 50);
+  } else {
+    typingEl.textContent = current.substring(0, charIndex + 1);
+    charIndex++;
+    if (charIndex === current.length) {
+      isDeleting = true;
+      setTimeout(typeAnimation, 2000);
+      return;
+    }
+    setTimeout(typeAnimation, 80);
+  }
+}
+setTimeout(typeAnimation, 1000);
+
+// ==================== SCROLL REVEAL ====================
+function initAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('active');
+        }, i * 80);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Skill bars
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const aboutSection = document.getElementById('about');
+  if (aboutSection) skillObserver.observe(aboutSection);
+
+  // Counters
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.counter-num').forEach(el => {
+          animateCounter(el);
+        });
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const countersSection = document.querySelector('.counters-section');
+  if (countersSection) counterObserver.observe(countersSection);
+}
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.count);
+  let current = 0;
+  const increment = target / 60;
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = Math.floor(current) + (el.dataset.count == '100' ? '%' : '+');
+  }, 30);
+}
+
+// Hero stats counter
+document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+  const target = parseInt(el.dataset.target);
+  let current = 0;
+  const increment = target / 80;
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = Math.floor(current) + (target === 100 ? '%' : '+');
+  }, 40);
+});
+
+// ==================== TESTIMONIALS SLIDER ====================
+let currentSlide = 0;
+const track = document.getElementById('testimonials-track');
+const cards = track.querySelectorAll('.testimonial-card');
+const dotsContainer = document.getElementById('slider-dots');
+let slideInterval;
+
+function getVisibleCards() {
+  if (window.innerWidth < 768) return 1;
+  if (window.innerWidth < 1024) return 2;
+  return 3;
+}
+
+function createDots() {
+  dotsContainer.innerHTML = '';
+  const visible = getVisibleCards();
+  const totalSlides = Math.ceil(cards.length / visible);
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dotsContainer.appendChild(dot);
+  }
+}
+
+function goToSlide(index) {
+  const visible = getVisibleCards();
+  const totalSlides = Math.ceil(cards.length / visible);
+  currentSlide = (index + totalSlides) % totalSlides;
+  const cardWidth = cards[0].offsetWidth + 25;
+  track.style.transform = `translateX(-${currentSlide * visible * cardWidth}px)`;
+  document.querySelectorAll('.slider-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentSlide);
+  });
+}
+
+function nextSlide() {
+  const visible = getVisibleCards();
+  const totalSlides = Math.ceil(cards.length / visible);
+  goToSlide((currentSlide + 1) % totalSlides);
+}
+
+createDots();
+slideInterval = setInterval(nextSlide, 4000);
+
+track.addEventListener('mouseenter', () => clearInterval(slideInterval));
+track.addEventListener('mouseleave', () => {
+  slideInterval = setInterval(nextSlide, 4000);
+});
+
+window.addEventListener('resize', () => {
+  createDots();
+  goToSlide(0);
+});
+
+// ==================== PORTFOLIO FILTER ====================
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+      if (filter === 'all' || item.dataset.cat === filter) {
+        item.style.display = 'block';
+        item.style.animation = 'fadeInUp 0.4s ease';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+});
+
+// ==================== ORDER FORM ====================
+function submitOrder() {
+  const name = document.getElementById('fname').value;
+  const email = document.getElementById('femail').value;
+  const type = document.getElementById('ftype').value;
+  const desc = document.getElementById('fdesc').value;
+  
+  if (!name || !email || !type || !desc) {
+    showAlert('Please fill in all required fields.');
+    return;
+  }
+  
+  document.getElementById('order-form-wrap').style.display = 'none';
+  document.getElementById('success-msg').classList.add('show');
+}
+
+function showAlert(msg) {
+  const alert = document.createElement('div');
+  alert.style.cssText = `
+    position:fixed;top:20px;right:20px;
+    background:linear-gradient(135deg,#6C2BD9,#00C2FF);
+    color:#fff;padding:15px 25px;border-radius:12px;
+    font-family:'Rajdhani',sans-serif;font-size:1rem;
+    z-index:99999;box-shadow:0 10px 30px rgba(108,43,217,0.4);
+    animation:slideInRight 0.3s ease;
+  `;
+  alert.textContent = '⚠️ ' + msg;
+  document.body.appendChild(alert);
+  setTimeout(() => alert.remove(), 4000);
+}
+
+// ==================== COPY NUMBER ====================
+function copyNumber() {
+  navigator.clipboard.writeText('03098226311').then(() => {
+    const btn = document.getElementById('copy-btn');
+    const original = btn.textContent;
+    btn.textContent = '✅ Copied!';
+    btn.style.color = '#00ff88';
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.style.color = '';
+    }, 2000);
+  });
+}
+
+// ==================== FILE UPLOAD ====================
+document.getElementById('ffile').addEventListener('change', function() {
+  const area = document.querySelector('.file-upload-area p');
+  if (this.files.length > 0) {
+    area.textContent = `✅ ${this.files.length} file(s) selected`;
+    area.style.color = 'var(--secondary)';
+  }
+});
+
+// ==================== SMOOTH SCROLL ====================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ==================== PARALLAX ====================
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  document.querySelectorAll('.bg-blob').forEach((blob, i) => {
+    blob.style.transform = `translateY(${scrollY * (i + 1) * 0.02}px)`;
+  });
+});
+
+// ==================== RIPPLE EFFECT ====================
+document.querySelectorAll('.btn, .btn-submit').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    const ripple = document.createElement('span');
+    const rect = this.getBoundingClientRect();
+    ripple.style.cssText = `
+      position:absolute;
+      width:6px;height:6px;
+      background:rgba(255,255,255,0.4);
+      border-radius:50%;
+      left:${e.clientX - rect.left - 3}px;
+      top:${e.clientY - rect.top - 3}px;
+      animation:rippleAnim 0.6s ease-out forwards;
+      pointer-events:none;
+    `;
+    this.style.position = 'relative';
+    this.style.overflow = 'hidden';
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+
+// Add ripple animation
+const styleSheet = document.createElement('style');
+styleSheet.textContent = `
+  @keyframes rippleAnim {
+    to { transform: scale(50); opacity: 0; }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+`;
+document.head.appendChild(styleSheet);
+
+// Initialize on load complete
+window.addEventListener('load', () => {
+  setTimeout(initAnimations, 200);
+});
+</script>
+</body>
+</html>
